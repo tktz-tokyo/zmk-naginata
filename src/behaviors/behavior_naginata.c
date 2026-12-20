@@ -508,6 +508,22 @@ void ng_type(NGList *keys) {
                 for (int k = 0; k < 6; k++) {
                     if (ngdickana[i].kana[k] == NONE)
                         break;
+
+                    /* iOS can consume the following Enter as a newline.
+                     * Skip only the automatic punctuation confirmation;
+                     * V+M and other Enter-producing chords are unchanged.
+                     */
+                    bool ios_punctuation = naginata_config.os == NG_IOS;
+#if IS_ENABLED(CONFIG_ZMK_OS_DETECTION)
+                    if (zmk_os_detection_current() == ZMK_OS_ANDROID) {
+                        ios_punctuation = false;
+                    }
+#endif
+                    if (ios_punctuation && k == 1 &&
+                        (keyset == (B_SPACE | B_V) || keyset == (B_SPACE | B_M)) &&
+                        ngdickana[i].kana[k] == ENTER) {
+                        break;
+                    }
                     LOG_DBG(" NAGINATA type keycode 0x%02X", ngdickana[i].kana[k]);
                     raise_zmk_keycode_state_changed_from_encoded(ngdickana[i].kana[k], true,
                                                                  timestamp);
