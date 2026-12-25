@@ -733,9 +733,9 @@ void ng_katakana() {
         raise_zmk_keycode_state_changed_from_encoded(LC(K), true, timestamp);
         raise_zmk_keycode_state_changed_from_encoded(LC(K), false, timestamp);
         break;
-    case NG_IOS: // Test function-key conversion on iOS/iPadOS.
-        raise_zmk_keycode_state_changed_from_encoded(F7, true, timestamp);
-        raise_zmk_keycode_state_changed_from_encoded(F7, false, timestamp);
+    case NG_IOS: // Ctrl+K works on iPadOS with Live Conversion enabled.
+        raise_zmk_keycode_state_changed_from_encoded(LC(K), true, timestamp);
+        raise_zmk_keycode_state_changed_from_encoded(LC(K), false, timestamp);
         break;
     }
 }
@@ -765,9 +765,7 @@ void ng_hiragana() {
         raise_zmk_keycode_state_changed_from_encoded(LC(J), true, timestamp);
         raise_zmk_keycode_state_changed_from_encoded(LC(J), false, timestamp);
         break;
-    case NG_IOS: // Test function-key conversion on iOS/iPadOS.
-        raise_zmk_keycode_state_changed_from_encoded(F6, true, timestamp);
-        raise_zmk_keycode_state_changed_from_encoded(F6, false, timestamp);
+    case NG_IOS: // Ctrl+J commits text; F6 does not convert. Avoid sending either.
         break;
     }
 }
