@@ -730,9 +730,12 @@ void ng_katakana() {
         raise_zmk_keycode_state_changed_from_encoded(LC(I), false, timestamp);
         break;
     case NG_MACOS:
-    case NG_IOS: // Test macOS-compatible kana conversion on iOS/iPadOS.
         raise_zmk_keycode_state_changed_from_encoded(LC(K), true, timestamp);
         raise_zmk_keycode_state_changed_from_encoded(LC(K), false, timestamp);
+        break;
+    case NG_IOS: // Test function-key conversion on iOS/iPadOS.
+        raise_zmk_keycode_state_changed_from_encoded(F7, true, timestamp);
+        raise_zmk_keycode_state_changed_from_encoded(F7, false, timestamp);
         break;
     }
 }
@@ -759,9 +762,12 @@ void ng_hiragana() {
         raise_zmk_keycode_state_changed_from_encoded(LC(U), false, timestamp);
         break;
     case NG_MACOS:
-    case NG_IOS: // Test macOS-compatible kana conversion on iOS/iPadOS.
         raise_zmk_keycode_state_changed_from_encoded(LC(J), true, timestamp);
         raise_zmk_keycode_state_changed_from_encoded(LC(J), false, timestamp);
+        break;
+    case NG_IOS: // Test function-key conversion on iOS/iPadOS.
+        raise_zmk_keycode_state_changed_from_encoded(F6, true, timestamp);
+        raise_zmk_keycode_state_changed_from_encoded(F6, false, timestamp);
         break;
     }
 }
